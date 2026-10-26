@@ -58,5 +58,5 @@ See also: [Key Management Service: Glossary](https://help.sap.com/docs/sap-data-
 **Related Information**  
 
 
-[Customer-Managed Keys \(CMK\)](customer-managed-keys-cmk-b46d606.md "SAP Credential Store provides support for encryption with customer-managed keys (CMK) by integrating with SAP Data Custodian: Key Management Service.")
+[Customer-Managed Keys \(CMK\)](customer-managed-keys-cmk-b46d606.md "")
 

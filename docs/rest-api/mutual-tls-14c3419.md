@@ -11,16 +11,18 @@ Calls to the SAP Credential Store REST API for applications are authenticated vi
 ## Authentication Type "mtls"
 
 > ### Tip:  
-> This is the default authentication type for service plans *standard*, *trial*, and *free*,
+> mTLS is the default authentication type for the *standard*, *trial*, and *free* service plans.
 
-When you configure mutual TLS authentication for a service instance, this authentication type is performed directly at the credentials REST API, which means – no OAuth client credentials flow is required.
+When you configure mutual TLS \(mTLS\) authentication for a service instance, authentication is performed directly at the credentials REST API, which means – no OAuth client credentials flow is required.
 
 The binding for the service instance contains the following specific properties:
 
--   *key* – PEM format, PKCS\#1 encoded RSA private key
--   *certificate* – PEM format, chain of X.509 certificates
+-   *certificate* - PEM format, chain of X.509 certificates
 
-The client has to use these private key and the certificate chain to perform the mTLS authentication. For example:
+-   *key* - PEM format, PKCS\#1 encoded RSA private key
+
+-   *username* - Contains the unique service binding ID. This property is not required for mTLS authentication and should not be included in HTTP requests. It can be used for troubleshooting purposes, for example, when opening a support ticket to help identify the affected service binding.
+
 
 > ### Example:  
 > ```
@@ -37,6 +39,8 @@ The client has to use these private key and the certificate chain to perform the
 >   "username": "0fcb3a97-7b67-4bf8-b7e0-6a6c04cf7d3f.0.w75J2PWH5zJYByqJRvqjLJXJECUiRTdburAa7AY4RDY="
 > }
 > ```
+
+Configure your HTTP client to use the provided private key and certificate chain when connecting to the SAP Credential Store REST API.
 
 > ### Note:  
 > The default validity of the certificate is **60** days.

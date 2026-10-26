@@ -17,8 +17,13 @@ The main characteristics of the sharing mechanism supported by SAP Credential St
 -   Possibility to share with a subaccount in the same or another region
 -   Possibility to define authorizations
 
-> ### Restriction:  
-> A sharing configuration is valid for 15 minutes and can be used only for 1 instance sharing.
+> ### Note:  
+> A shared configuration can be either permanent or non-permanent \(pending\).
+> 
+> -   A non-permanent \(pending\) share is valid for 15 minutes and can be used once for a single instance sharing.
+> -   A permanent share does not expire and can be used multiple times, according to the service plan.
+> 
+> At any given time, you can have a maximum of one permanent share and one non-permanent \(pending\) share.
 
 > ### Recommendation:  
 > If you are using Kyma, sharing an instance is recommended in the following cases:

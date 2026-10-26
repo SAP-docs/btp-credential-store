@@ -2,6 +2,7 @@
 
 -   [SAP Credential Store](sap-credential-store-ad63368.md)
     -   [What Is SAP Credential Store?](what-is-sap-credential-store-02e8f7d.md)
+        -   [Service Plans and Metrics](service-plans-and-metrics-98cf2ed.md)
     -   [What's New for SAP Credential Store](what-s-new-for-sap-credential-store-6a37641.md)
     -   [Concepts](concepts/concepts-716314a.md)
         -   [Service Features](concepts/service-features-1d7da76.md)

@@ -20,7 +20,7 @@ To use a service instance from an external application or an application deploye
 
 ## Context
 
-Unlike service bindings that are used to automatically generate credentials, service keys are used to manually configure credentials. Once you configure a service key for your SAP Credential Store, the service instance can be accessible by external applications or applications deployed in another space. For more information, see: [Service Keys](https://help.sap.com/docs/service-manager/sap-service-manager/creating-service-keys-in-cloud-foundry?version=Cloud)
+Unlike service bindings that are used to automatically generate credentials, service keys are used to manually configure credentials. Once you configure a service key for your SAP Credential Store, the service instance can be accessible by external applications or applications deployed in another space. For more information, see: [Service Keys](https://help.sap.com/docs/service-manager/sap-service-manager/creating-service-keys-in-cloud-foundry?version=Cloud).
 
 You can create a service key in two ways:
 

@@ -50,9 +50,12 @@ Use the SAP BTP cockpit to share existing SAP Credential Store service instances
 8.  Choose whether your shared instance to be permanent \(*ON*\) or pending \(*OFF*\).
 
     > ### Note:  
-    > A permanent share can be consumed many times \(according to service plan\) and can be used only for 1 instance sharing.
+    > A shared configuration can be either permanent or non-permanent \(pending\).
     > 
-    > A pending share is valid for 15 minutes and can be used only for 1 instance sharing.
+    > -   A non-permanent \(pending\) share is valid for 15 minutes and can be used once for a single instance sharing.
+    > -   A permanent share does not expire and can be used multiple times, according to the service plan.
+    > 
+    > At any given time, you can have a maximum of one permanent share and one non-permanent \(pending\) share.
 
 9.  \(Optional\) In the *Authorization* field, provide valid JSON to define permissions when sharing an instance. This allows you to restrict proxy instances to specific actions.
 

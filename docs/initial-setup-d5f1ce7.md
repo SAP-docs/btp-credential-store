@@ -113,20 +113,26 @@ To enable SAP Credential Store for your subaccount, follow the standard procedur
 
 2.  From the left-side navigation menu, choose *Entitlements*.
 
-3.  To manage the SAP Credential Store service plans and parameters entitled to your account, choose*Edit*.
+3.  To manage the SAP Credential Store service plans and parameters entitled to your account, choose *Edit* and then *Add Service Plans*.
 
-    For more information, see [Configure Entitlements and Quotas for Subaccounts](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/5ba357b4fa1e4de4b9fcc4ae771609da.html).
+4.  In the dialog box, search for *Credential Store* and select it.
+
+5.  Select the service plans you want to assign to the subaccount.
 
     > ### Note:  
     > -   In a productive account, the available service plans are **free**, **standard**, and **proxy**.
     > 
     > -   In a trial account, the available service plans are **trial** and **proxy**.
 
-4.  Go to your Cloud Foundry or Kyma space.
+6.  Choose *Add <x\> Service Plans* and then *Save* to apply the changes.
 
-5.  From the left-side navigation menu, choose *Services* \> *Service Marketplace*.
+    For more information, see [Configure Entitlements and Quotas for Subaccounts](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/en-US/5ba357b4fa1e4de4b9fcc4ae771609da.html).
 
-6.  Choose the *Credential Store* tile.
+7.  Go to your SAP BTP subaccount.
+
+8.  From the left-side navigation menu, choose *Services* \> *Service Marketplace*.
+
+9.  Choose the *Credential Store* tile to verify that the service is available in your subaccount.
 
 
 

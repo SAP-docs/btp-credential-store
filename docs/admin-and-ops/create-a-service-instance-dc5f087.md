@@ -30,6 +30,9 @@ You can create a service instance in two ways:
     > cf create-service credstore standard mycredstore
     > ```
 
+    > ### Note:  
+    > When creating a proxy service instance by using the cf CLI, you must specify the `origin` parameter. For more information, see [Sharing Service Instances - Cloud Foundry CLI](sharing-service-instances-cloud-foundry-cli-1162b4b.md).
+
 -   By using SAP BTP cockpit. To learn how, see the procedure below.
 
 
@@ -45,11 +48,113 @@ You can create a service instance in two ways:
 2.  Select a service plan \(*trial*, *free*, *standard*, or *proxy*\).
 
     > ### Note:  
-    > Use the *proxy* plan only if you want to share your service instance with other subaccounts or spaces. See: [Create a Proxy Service Instance](https://help.sap.com/docs/credential-store/sap-credential-store/sharing-service-instances-cockpit?version=Cloud#create-a-proxy-service-instance)
+    > Use the *proxy* plan only if you want to share your service instance with other subaccounts or spaces. For more information, see: [Create a Proxy Service Instance](https://help.sap.com/docs/credential-store/sap-credential-store/sharing-service-instances-cockpit?version=Cloud#create-a-proxy-service-instance).
 
 3.  Enter a name for your service instance.
 
-4.  Choose *Next* to set additional parameters, or *Create* to directly create your service instance.
+4.  Depending on the selected plan, proceed as follows:
+
+    -   For the *proxy* plan, choose *Next*, configure the required *Service GUID* parameter, and then choose *Create*. For more information, see [Create a Proxy Service Instance](https://help.sap.com/docs/credential-store/sap-credential-store/sharing-service-instances-cockpit?version=Cloud&ai=true#create-a-proxy-service-instance).
+
+    -   For the *trial*, *free* and *standard* plan, choose *Create* to create the service instance directly, or choose *Next* to configure optional parameters before creating the service instance.
+
+        Specify one or more parameters by uploading a JSON file or by entering the parameters manually in JSON format.
+
+        ****
+
+
+        <table>
+        <tr>
+        <th valign="top">
+
+        Parameters
+        
+        </th>
+        <th valign="top">
+
+        Description
+        
+        </th>
+        </tr>
+        <tr>
+        <td valign="top">
+        
+        `authentication.type` 
+        
+        </td>
+        <td valign="top">
+        
+        Defines how applications authenticate to the SAP Credential Store service when accessing the Credential Store REST API.
+
+        The default authentication method is `oauth:mtls`. For testing purposes, you can use `oauth:pwd` to enable OAuth authentication with username and password.
+
+        For more information, see [Authentication](../rest-api/authentication-39175ca.md).
+        
+        </td>
+        </tr>
+        <tr>
+        <td valign="top">
+        
+        `authentication.credentials-validity` 
+        
+        </td>
+        <td valign="top">
+        
+        Defines the binding credential validity period in days.
+
+        The default binding validity is 60 days for all authentication types.
+        
+        </td>
+        </tr>
+        <tr>
+        <td valign="top">
+        
+        `encryption.payload` 
+        
+        </td>
+        <td valign="top">
+        
+        Controls payload encryption.
+
+        By default, it is enabled. To disable payload encryption, you can set the parameter to `disabled`.
+
+        For more information, see [Encrypting Payloads](../rest-api/encrypting-payloads-7202e7a.md).
+        
+        </td>
+        </tr>
+        <tr>
+        <td valign="top">
+        
+        `cmk-support.encryption-keys` 
+        
+        </td>
+        <td valign="top">
+        
+        Defines the settings for customer-managed key \(CMK\) support.
+
+        For more information, see [Enable Customer-Managed Keys \(CMK\)](../security/enable-customer-managed-keys-cmk-f15d2a7.md).
+        
+        </td>
+        </tr>
+        </table>
+        
+        For example:
+
+        ```
+        {
+          "authentication": {
+            "type": "oauth:pwd",
+            "credentials-validity": 45
+          },
+          "encryption": {
+            "payload": "disabled"
+          },
+          "cmk-support": {
+            "encryption-keys": "customer"
+          }
+        }
+        ```
+
 
 5.  You can see your newly created instance in your space, by navigating to *Services* \> *Instances*.
 
